@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scholarship Owl Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+<aside class="sidebar">
+  <h2>🦉 Scholarship <span>Owl</span></h2>
+  <nav>
+    <a class="active" href="#dashboard">▦ Dashboard</a>
+    <a href="#applications">▤ My Applications</a>
+    <a href="#explore">🎓 Explore Scholarships</a>
+    <a href="#resources">▣ Resources</a>
+    <a href="#profile">👤 Profile</a>
+  </nav>
+  <a class="settings" href="#settings">⚙ Settings</a>
+</aside>
+
+<main class="main">
+<header class="topbar">
+  <nav>
+    <a href="#dashboard">Dashboard</a>
+    <a href="#applications">Applications</a>
+    <a href="#explore">Explore</a>
+  </nav>
+  <input id="search" placeholder="🔍 Search scholarships...">
+  <b>👤 Student</b>
+</header>
+
+<div class="content" id="dashboard">
+  <h1>Welcome Back, Student! 👋</h1>
+  <p class="subtitle">Your scholarship journey starts here.</p>
+
+  <div class="dashboard">
+    <section>
+      <h2>My Scholarships</h2>
+      <div class="scholarships" id="scholarships">
+        <article class="card">
+          <h3>Example Merit Award</h3>
+          <h2>$15,000</h2>
+          <p>Deadline: July 30</p>
+          <div class="progress"><div style="width:85%"></div></div>
+          <small>Drafting Essay · 85%</small>
+        </article>
+
+        <article class="card">
+          <h3>Example STEM Grant</h3>
+          <h2>$5,000</h2>
+          <p>Deadline: August 15</p>
+          <div class="progress"><div style="width:60%"></div></div>
+          <small>Documents · 60%</small>
+        </article>
+
+        <article class="card">
+          <h3>Example Academic Award</h3>
+          <h2>$4,000</h2>
+          <p>Deadline: September 10</p>
+          <div class="progress"><div style="width:45%"></div></div>
+          <small>Researching · 45%</small>
+        </article>
+
+        <article class="card">
+          <h3>Example Global Grant</h3>
+          <h2>$5,000</h2>
+          <p>Deadline: October 20</p>
+          <div class="progress"><div style="width:30%"></div></div>
+          <small>Documents · 30%</small>
+        </article>
+      </div>
+
+      <section id="explore">
+        <h2>Recommended Scholarships</h2>
+        <div class="recommendations">
+          <article class="card">
+            <h3>Future Leaders Award</h3>
+            <h2>$10,000</h2>
+            <button onclick="apply('Future Leaders Award')">View & Apply</button>
+          </article>
+          <article class="card">
+            <h3>Tech Innovators Grant</h3>
+            <h2>$7,500</h2>
+            <button onclick="apply('Tech Innovators Grant')">View & Apply</button>
+          </article>
+          <article class="card">
+            <h3>Global Student Award</h3>
+            <h2>$3,000</h2>
+            <button onclick="apply('Global Student Award')">View & Apply</button>
+          </article>
+        </div>
+      </section>
+    </section>
+
+    <aside class="right">
+      <article class="card">
+        <h3>Scholarship Matches</h3>
+        <p>Academic Match <b>96%</b></p>
+        <div class="progress"><div style="width:96%"></div></div>
+        <p>Field Match <b>92%</b></p>
+        <div class="progress"><div style="width:92%"></div></div>
+        <p>Profile Match <b>85%</b></p>
+        <div class="progress"><div style="width:85%"></div></div>
+        <small>Illustrative demo scores.</small>
+      </article>
+
+      <article class="card" id="resources">
+        <h3>Latest Updates</h3>
+        <p>📌 Keep academic documents ready.</p>
+        <p>📌 Verify official scholarship deadlines.</p>
+        <p>📌 Add original projects to GitHub.</p>
+      </article>
+
+      <article class="card summary">
+        <h3>Application Summary</h3>
+        <div class="stats">
+          <div><strong id="total">0</strong><small>Active Apps</small></div>
+          <div><strong id="submitted">0</strong><small>Submitted</small></div>
+          <div><strong id="won">0</strong><small>Won</small></div>
+        </div>
+      </article>
+    </aside>
+  </div>
+</div>
+</main>
+</div>
+
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <button class="close" onclick="closeModal()">×</button>
+    <h2>My Applications</h2>
+    <input id="appName" placeholder="Scholarship name">
+    <select id="appStatus">
+      <option>Researching</option>
+      <option>Preparing Documents</option>
+      <option>Submitted</option>
+      <option>Result Pending</option>
+      <option>Won</option>
+    </select>
+    <button onclick="saveApplication()">Save Application</button>
+    <div id="applicationList"></div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
